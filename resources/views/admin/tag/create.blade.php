@@ -1,0 +1,44 @@
+@extends('layouts.adminLayout')
+@section('title')
+    Tag create
+@endsection
+
+@section('content')
+    <div class="main-content">
+        <section class="section">
+            <h1>Tag create</h1>
+            <div class="row">
+                <div class="col-8">
+                    <form action="{{ route('admin.tags.store') }}" method="POST">
+                        <div class="card">
+                            <div class="card-header">
+                                <a href="{{ route('admin.tags.index') }}" class="btn btn-success">Back</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="name_uz">Tag (uz)</label>
+                                    <input type="text" class="form-control" name="name_uz" id="name_uz" value="{{ old('name_uz') }}">
+                                    @error('name_uz') <i style="color: #ff0000;">{{ $message }}</i> @enderror
+                                    <div class="form-group">
+                                        <label for="name_ru">Tag (ru)</label>
+                                        <input type="text" class="form-control" name="name_ru" id="name_ru" value="{{ old('name_ru') }}">
+                                        @error('name_ru') <i style="color: #ff0000;">{{ $message }}</i> @enderror
+                                        <div>
+
+
+                                            </div>
+                                            <div class="card-footer text-right">
+                                                <button class="btn btn-primary mr-1" type="submit">Save</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @csrf
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+@endsection
+
